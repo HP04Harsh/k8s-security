@@ -1,0 +1,16 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: add-security-headers
+spec:
+  rules:
+    - name: add-headers
+      match:
+       resources:
+         kinds:
+         - Pod
+      mutate:
+       patchStrategicMerge:
+         metadata:
+           labels:
+             secured-by: "kyverno"

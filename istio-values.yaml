@@ -1,0 +1,9 @@
+# istio-values.yaml
+meshConfig:
+  extensionProviders:
+  - name: "otel-tracing"
+    opentelemetry:
+      service: "otel-collector.istio-system.svc.cluster.local"
+      port: 4317
+      # Optional: set up a timeout
+      timeout: 10s
